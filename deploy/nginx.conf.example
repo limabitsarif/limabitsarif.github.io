@@ -1,0 +1,62 @@
+# ============================================================
+# Nginx — contoh server block untuk hasil build Next.js (folder out/)
+# Sesuaikan `root` dengan lokasi sebenarnya di server.
+# ============================================================
+
+server {
+    listen 443 ssl http2;
+    server_name www.limabit.com;
+
+    root /var/www/limabit/out;
+    index index.html;
+
+    # ---------- Redirect permanen dari URL .html lama (WAJIB untuk SEO) ----------
+    location = /index.html         { return 301 /; }
+    location = /development.html   { return 301 /services/development/; }
+    location = /manageservice.html { return 301 /services/managed-services/; }
+    location = /aialgorithm.html   { return 301 /services/ai-algorithm/; }
+
+    # Halaman indeks /services/ ditiadakan (menu "Service" hanya dropdown).
+    location = /services  { return 301 /; }
+    location = /services/ { return 301 /; }
+    location = /scasy.html         { return 301 /scasy/; }
+    location = /about.html         { return 301 /about/; }
+
+    # ---------- Routing statis ----------
+    # trailingSlash: true membuat tiap rute jadi folder/index.html
+    location / {
+        try_files $uri $uri/ $uri/index.html =404;
+    }
+
+    error_page 404 /404.html;
+
+    # ---------- Cache ----------
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+    location ~* \.(png|jpe?g|svg|webp|ico|woff2|mp4)$ {
+        expires 6M;
+        add_header Cache-Control "public";
+    }
+    location ~* \.html$ {
+        add_header Cache-Control "public, max-age=0, must-revalidate";
+    }
+
+    # ---------- Kompresi ----------
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    # ---------- Header keamanan ----------
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+}
+
+# non-www -> www, agar tidak ada duplikat konten.
+server {
+    listen 443 ssl http2;
+    server_name limabit.com;
+    return 301 https://www.limabit.com$request_uri;
+}

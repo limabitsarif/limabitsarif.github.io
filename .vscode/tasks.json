@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Limabit: dev server",
+      "detail": "Nyalakan http://localhost:3000",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Limabit: build produksi (out/)",
+      "type": "shell",
+      "command": "npm run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Limabit: release (zip siap upload)",
+      "detail": "Typecheck, lint, build, lalu zip di release/",
+      "type": "shell",
+      "command": "npm run release",
+      "problemMatcher": []
+    }
+  ]
+}

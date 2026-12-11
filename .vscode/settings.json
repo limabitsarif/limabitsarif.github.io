@@ -1,0 +1,22 @@
+{
+  // Format & lint konsisten untuk seluruh tim.
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+  "editor.tabSize": 2,
+
+  // TypeScript memakai versi di node_modules, bukan bawaan VS Code.
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+
+  // Tailwind: autocomplete aktif di file TS/TSX dan di dalam helper cn().
+  "tailwindCSS.includeLanguages": { "typescript": "javascript", "typescriptreact": "javascript" },
+  "tailwindCSS.experimental.classRegex": [["cn\\(([^)]*)\\)", "'([^']*)'"]],
+
+  // Sembunyikan folder yang tidak perlu dilihat sehari-hari.
+  "files.exclude": {
+    "**/.next": true,
+    "**/out": true,
+    "**/node_modules": true
+  },
+  "search.exclude": { "**/.next": true, "**/out": true, "**/node_modules": true }
+}

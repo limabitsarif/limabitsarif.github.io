@@ -1,0 +1,124 @@
+/* ============================================================
+   LIMABIT DESIGN TOKENS — single source of truth
+
+   Sumber: finalisasi UI Figma "Limabit - Website" (desktop-home, 1440px).
+   Semua nilai di bawah diambil langsung dari spec tersebut. Jangan menulis
+   hex, ukuran font, atau spacing secara hardcode di komponen — tambahkan
+   token baru di sini supaya satu perubahan berlaku ke seluruh halaman.
+
+   Figma memakai frame tetap 1440px dengan padding 64px (konten 1312px).
+   Karena web harus responsif, nilai tetap itu dipakai sebagai BATAS ATAS
+   lalu diturunkan dengan clamp(). Pada 1440px hasilnya identik dengan Figma.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --lb-ink: #080c2e;          /* teks utama, section gelap, footer       */
+  --lb-ink-soft: #1e2669;     /* garis pemisah halus di area gelap       */
+  --lb-purple: #640ef1;       /* aksen utama, tombol primer              */
+  --lb-purple-deep: #320084;  /* background section research-led         */
+  --lb-purple-soft: #b78bff;  /* eyebrow & tombol di atas latar gelap    */
+  --lb-lime: #a1cf5a;         /* label kategori pada kartu karya         */
+  /* Turunan, bukan dari Figma: lime di atas latar terang tidak lolos
+     kontras teks, jadi versi gelapnya dipakai untuk label kecil. */
+  --lb-lime-deep: #44651f;
+
+  /* Halaman AI Algorithm mempertahankan palet lamanya atas permintaan,
+     jadi nilainya disimpan terpisah dan tidak ikut palet baru. */
+  --lb-ai-lime: #8ce100;
+  --lb-ai-green: #395c00;
+  --lb-ai-surface: #f1f4f5;
+
+  /* ---------- Neutral ---------- */
+  --lb-surface: #ffffff;      /* latar dasar halaman                     */
+  --lb-surface-alt: #f5f5f5;  /* section selang-seling                   */
+  --lb-card: #ffffff;
+  --lb-black: #000000;        /* section kontak                          */
+  --lb-muted: #5d5d7c;        /* teks sekunder di atas latar terang      */
+  --lb-muted-dark: #888994;   /* teks sekunder di atas latar gelap       */
+  --lb-muted-soft: #8c8cb3;   /* teks footer                             */
+  --lb-border: #dddddd;       /* garis di atas latar terang              */
+  --lb-border-dark: #2b3485;  /* garis di atas latar gelap               */
+  --lb-glow: #2b305a;         /* lingkaran blur di section gelap         */
+  --lb-star: #ff961a;         /* ikon rating pada kartu mengambang       */
+
+  /* ---------- Typography ----------
+     Helvetica Neue berlisensi dan hanya terpasang bawaan di macOS/iOS.
+     Stack ini menjaga tampilan tetap dekat di platform lain: Inter dan Arial
+     punya lebar huruf yang mirip, jadi panjang baris tidak bergeser jauh. */
+  --lb-font-sans: 'Helvetica Neue', Helvetica, var(--font-inter), Arial,
+    'Liberation Sans', system-ui, sans-serif;
+  --lb-font-display: var(--lb-font-sans);
+  --lb-font-body: var(--lb-font-sans);
+
+  /* Skala — angka pada komentar adalah nilai Figma di 1440px. */
+  --lb-text-display: clamp(2.5rem, 4.45vw, 4rem);       /* 64px hero h1        */
+  --lb-text-h1: clamp(2.25rem, 3.9vw, 3.5rem);          /* 56px judul halaman  */
+  --lb-text-h2: clamp(1.875rem, 3.35vw, 3rem);          /* 48px judul seksi    */
+  --lb-text-h3: clamp(1.5rem, 2.5vw, 2.25rem);          /* 36px nama service   */
+  --lb-text-h4: clamp(1.25rem, 1.8vw, 1.625rem);        /* 26px judul kartu    */
+  --lb-text-stat: clamp(2.75rem, 4.75vw, 4.25rem);      /* 68px angka statistik */
+  --lb-text-lead-lg: clamp(1.25rem, 2.1vw, 1.875rem);   /* 30px lead besar     */
+  --lb-text-lead: clamp(1.125rem, 1.7vw, 1.5rem);       /* 24px lead           */
+  --lb-text-eyebrow: clamp(1rem, 1.55vw, 1.375rem);     /* 22px label seksi    */
+  --lb-text-body: clamp(1rem, 1.4vw, 1.25rem);          /* 20px teks isi       */
+  --lb-text-small: 1.125rem;                            /* 18px                */
+  --lb-text-micro: 1rem;                                /* 16px nav & footnote */
+
+  /* Figma tidak memakai letter-spacing sama sekali, termasuk pada judul besar
+     dan label. Nilai 0 mengikuti itu apa adanya. */
+  --lb-tracking-display: 0em;
+  --lb-tracking-h2: 0em;
+  --lb-tracking-micro: 0em;
+
+  --lb-leading-display: 1;    /* Figma: line-height 100% pada semua judul */
+  --lb-leading-h2: 1;
+  --lb-leading-body: 1.3;     /* Figma: 130% pada teks isi                */
+
+  /* Bobot berbeda per peran, mengikuti Figma — bukan satu nilai global.
+     Hero, nama service, dan angka statistik tebal; judul seksi lebih tenang. */
+  --lb-weight-display: 700;
+  --lb-weight-heading: 500;
+  --lb-weight-strong: 700;
+  --lb-weight-body: 400;
+
+  /* ---------- Radius ---------- */
+  --lb-radius-pill: 100px;    /* semua tombol                             */
+  --lb-radius-sm: 16px;
+  --lb-radius-md: 26px;       /* kartu mengambang di section research-led */
+  --lb-radius-lg: 32px;
+  --lb-radius-xl: 70px;       /* sudut besar pada foto bermask            */
+
+  /* ---------- Elevation ---------- */
+  --lb-shadow-sm: 0 1px 2px rgb(8 12 46 / 0.06);
+  --lb-shadow-md: 0 8px 24px -12px rgb(8 12 46 / 0.18);
+  --lb-shadow-lg: 0 24px 60px -24px rgb(8 12 46 / 0.28);
+
+  /* ---------- Motion ---------- */
+  --lb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lb-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --lb-dur-fast: 180ms;
+  --lb-dur: 320ms;
+  --lb-dur-slow: 620ms;
+
+  /* ---------- Layout ----------
+     Figma: frame 1440px, padding 64px, konten 1312px.
+     Di bawah 1440px container mengisi penuh lalu dikurangi gutter; di atasnya
+     ikut melebar supaya monitor besar tidak menganga, berhenti di 1840px agar
+     baris teks tidak terlalu panjang.
+       1440px -> 1440 (konten 1312, identik Figma)
+       1920px -> 1766 (konten 1638)
+       2560px -> 1840 (konten 1712) */
+  --lb-container: clamp(1440px, 92vw, 1840px);
+  --lb-gutter: clamp(1.25rem, 4vw, 4rem);      /* 64px pada desktop */
+  --lb-header-h: 101px;                        /* 24 + 29.6 logo + 24 + border */
+  /* Figma menggambar 100px, tetapi di layar nyata section terasa padat —
+     terutama karena judulnya besar. Dinaikkan ke 120px pada desktop. */
+  --lb-section-y: clamp(3.75rem, 7.5vw, 7.5rem);
+  /* Jarak baku dari judul seksi ke isinya. */
+  --lb-block-gap: clamp(2rem, 3.4vw, 3.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --lb-dur-fast: 1ms; --lb-dur: 1ms; --lb-dur-slow: 1ms; }
+}

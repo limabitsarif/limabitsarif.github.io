@@ -1,0 +1,169 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--lb-header-h) + 24px);
+  }
+
+  body {
+    /* Figma memakai putih murni sebagai dasar; selang-seling section memakai
+       --lb-surface-alt (#F5F5F5) dan --lb-ink (#080C2E). */
+    background-color: var(--lb-surface);
+    color: var(--lb-ink);
+    font-family: var(--lb-font-body);
+    font-size: var(--lb-text-body);
+    line-height: var(--lb-leading-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--lb-font-display);
+    font-weight: var(--lb-weight-heading);
+    text-wrap: balance;
+  }
+
+  /* Figma tidak memakai tracking negatif di mana pun. */
+  .lb-numeral { letter-spacing: 0; }
+
+  p { text-wrap: pretty; }
+
+  :where(a, button, [role='button'], input, select, textarea):focus-visible {
+    outline: 2px solid var(--lb-purple);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection { background: var(--lb-purple); color: #fff; }
+}
+
+@layer components {
+  .lb-skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200]
+           focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white;
+  }
+
+  .lb-hairline { @apply h-px w-full bg-border; }
+
+  /* Angka seksi berukuran besar sebagai penanda editorial. */
+  .lb-numeral {
+    font-family: var(--lb-font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .lb-container {
+    width: 100%;
+    max-width: var(--lb-container);
+    margin-inline: auto;
+    padding-inline: var(--lb-gutter);
+  }
+
+  .lb-section { padding-block: var(--lb-section-y); }
+
+  /* Blok yang isinya rata dengan container di kiri tetapi menempel ke tepi
+     layar di kanan. Dipakai hero dan seksi kontak: di Figma gambarnya memotong
+     sampai tepi, dan tanpa ini selalu tersisa jalur kosong di layar lebar. */
+  .lb-bleed-right {
+    padding-left: calc(max(0px, (100% - var(--lb-container)) / 2) + var(--lb-gutter));
+    padding-right: 0;
+  }
+
+  /* --- Skala tipografi (mengikuti Figma: tracking 0, judul line-height 100%) --- */
+  .lb-display {
+    font-size: var(--lb-text-display);
+    line-height: var(--lb-leading-display);
+    letter-spacing: var(--lb-tracking-display);
+    font-weight: var(--lb-weight-display);      /* 700 */
+  }
+  .lb-h1 {
+    font-size: var(--lb-text-h1);
+    line-height: var(--lb-leading-display);
+    letter-spacing: var(--lb-tracking-display);
+    font-weight: var(--lb-weight-display);      /* 700 */
+  }
+  .lb-h2 {
+    font-size: var(--lb-text-h2);
+    line-height: var(--lb-leading-h2);
+    letter-spacing: var(--lb-tracking-h2);
+    font-weight: var(--lb-weight-heading);      /* 500 */
+  }
+  /* Langkah antara judul seksi dan judul kartu. */
+  .lb-h2-sm {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    line-height: 1.05;
+    font-weight: var(--lb-weight-heading);
+  }
+  /* Nama service pada baris "what we do" — Figma: 36px / 700 / 100%. */
+  .lb-h3 {
+    font-size: var(--lb-text-h3);
+    line-height: var(--lb-leading-h2);
+    font-weight: var(--lb-weight-strong);       /* 700 */
+  }
+  /* Judul value proposition — Figma: 26px / 500 / 130%. */
+  .lb-h4 {
+    font-size: var(--lb-text-h4);
+    line-height: var(--lb-leading-body);
+    font-weight: var(--lb-weight-heading);
+  }
+  /* Angka statistik — Figma: 68px / 700 / 100%. */
+  .lb-stat {
+    font-size: var(--lb-text-stat);
+    line-height: var(--lb-leading-display);
+    font-weight: var(--lb-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-lead-lg { font-size: var(--lb-text-lead-lg); line-height: 1.2; font-weight: var(--lb-weight-body); }
+  .lb-lead { font-size: var(--lb-text-lead); line-height: var(--lb-leading-body); font-weight: var(--lb-weight-body); }
+  .lb-body { font-size: var(--lb-text-body); line-height: var(--lb-leading-body); }
+  .lb-small { font-size: var(--lb-text-small); line-height: var(--lb-leading-body); }
+  /* Label seksi — Figma: 22px / 400, huruf besar, tanpa tracking tambahan. */
+  .lb-eyebrow {
+    font-size: var(--lb-text-eyebrow);
+    line-height: 1.2;
+    text-transform: uppercase;
+    font-weight: var(--lb-weight-body);
+  }
+  /* Label kecil untuk chip & tag. Tidak ada di Figma — dipakai internal saja,
+     sengaja jauh lebih kecil dari .lb-eyebrow supaya tidak bersaing. */
+  .lb-micro {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .lb-text-gradient {
+    background-image: linear-gradient(92deg, var(--lb-purple) 0%, var(--lb-purple-soft) 55%, var(--lb-ink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Pembungkus mask untuk reveal teks per baris. */
+  .lb-mask { overflow: hidden; display: block; }
+
+  /* Butiran halus — menghilangkan kesan "flat gradient" pada area gelap. */
+  .lb-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Tanpa JavaScript, semua elemen beranimasi harus tetap terlihat penuh.
+   Ini menjaga konten tetap terbaca oleh crawler dan pembaca tanpa JS. */
+@media (scripting: none) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

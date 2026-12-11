@@ -1,0 +1,62 @@
+# ============================================================
+# Apache — konfigurasi deploy untuk hasil build Next.js (folder out/)
+# Salin ke root web, sejajar dengan index.html hasil build.
+# ============================================================
+
+# ---------- 1. Redirect permanen dari URL .html lama ----------
+# WAJIB. Tanpa ini, peringkat yang sudah ada di Google hilang karena URL lama
+# mengembalikan 404. Redirect 301 memindahkan nilai SEO-nya ke URL baru.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteRule ^index\.html$          /                             [R=301,L]
+  RewriteRule ^development\.html$    /services/development/        [R=301,L]
+  RewriteRule ^manageservice\.html$  /services/managed-services/   [R=301,L]
+  RewriteRule ^aialgorithm\.html$    /services/ai-algorithm/       [R=301,L]
+  RewriteRule ^scasy\.html$          /scasy/                       [R=301,L]
+  RewriteRule ^about\.html$          /about/                       [R=301,L]
+
+  # Halaman indeks /services/ ditiadakan: menu "Service" di navbar sekarang
+  # hanya membuka dropdown. URL lama tetap diarahkan supaya tautan dan
+  # peringkat yang sudah ada tidak berujung 404.
+  RewriteRule ^services/?$           /                             [R=301,L]
+
+  # Satu hostname kanonik (www) agar tidak ada duplikat konten.
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTPS} on
+  RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ---------- 2. Halaman 404 ----------
+ErrorDocument 404 /404.html
+
+# ---------- 3. Kompresi ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---------- 4. Cache ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Aset ber-hash dari Next aman di-cache panjang.
+  <FilesMatch "\.(js|css|woff2)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|svg|webp|ico|mp4)$">
+    ExpiresDefault "access plus 6 months"
+  </FilesMatch>
+  # HTML selalu divalidasi agar perubahan konten langsung terlihat.
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# ---------- 5. Header keamanan ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
